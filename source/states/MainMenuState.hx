@@ -17,7 +17,7 @@ enum MainMenuColumn {
 class MainMenuState extends MusicBeatState
 {
 	public static var psychEngineVersion:String = '1.0.4';
-	public static var frameCoreVersion:String = '2.0';
+	public static var frameCoreVersion:String = '0.1.0';
 	public static var curSelected:Int = 0;
 	public static var curColumn:MainMenuColumn = CENTER;
 
@@ -34,7 +34,7 @@ class MainMenuState extends MusicBeatState
 		'credits'
 	];
 
-	var leftOption:String = #if ACHIEVEMENTS_ALLOWED 'achievements' #else null #end;
+	var leftOption:String = null;
 	var rightOption:String = 'options';
 
 	var magenta:FlxSprite;
@@ -112,7 +112,7 @@ class MainMenuState extends MusicBeatState
 			12,
 			FlxG.height - 44,
 			0,
-			"Psych Engine v" + psychEngineVersion + "\nFrameCore Engine v" + frameCoreVersion,
+			"Psych Engine v" + psychEngineVersion + "\nFrameCore NEXT v" + frameCoreVersion,
 			12
 		);
 
@@ -121,7 +121,7 @@ class MainMenuState extends MusicBeatState
 		add(versionText);
 
 		// aviso de versión desactualizada (oculto hasta que se confirme que hay una nueva)
-		updateWarningText = new FlxText(12, FlxG.height - 74, 0, "A new FrameCore Engine update is available!", 12);
+		updateWarningText = new FlxText(12, FlxG.height - 74, 0, "A new FrameCore NEXT update is available!", 12);
 		updateWarningText.scrollFactor.set();
 		updateWarningText.setFormat(Paths.font("vcr.ttf"), 16, 0xFFFFC107, LEFT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		updateWarningText.visible = showOutdatedWarning;
@@ -332,11 +332,6 @@ class MainMenuState extends MusicBeatState
 						#if MODS_ALLOWED
 						case 'mods':
 							MusicBeatState.switchState(new ModsMenuState());
-						#end
-
-						#if ACHIEVEMENTS_ALLOWED
-						case 'achievements':
-							MusicBeatState.switchState(new AchievementsMenuState());
 						#end
 
 						case 'credits':
