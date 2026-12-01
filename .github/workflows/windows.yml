@@ -1,117 +1,75 @@
-<?xml version="1.0" encoding="utf-8"?>
-<project>
+name: Build
 
-	<app title="Friday Night Funkin': FrameCore Engine" />
+on:
+  push:
+    branches: [main, experimental, patch-1]
+  pull_request:
+    branches: [main, experimental, patch-1]
+  workflow_dispatch:
 
-	<app file="FrameCoreEngine"
-	     packageName="com.stefandx.framecoreengine"
-	     package="com.stefandx.framecoreengine"
-	     main="Main"
-	     version="0.4.0"
-	     company="StefanDX" />
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
-	<set name="APP_ID" value="0x0100f6c013bbc000" />
+env:
+  HAXE_VERSION: 4.3.6
+  HXCPP_COMPILE_THREADS: 4
+  HXCPP_COMPILE_CACHE: ${{ github.workspace }}/.hxcpp_cache
 
-	<haxedef name="LINC_LUA_RELATIVE_DYNAMIC_LIB"/>
+jobs:
+  build-windows:
+    name: Build Windows
+    runs-on: windows-latest
+    timeout-minutes: 60
 
-	<app preloader="flixel.system.FlxPreloader" />
-	<set name="SWF_VERSION" value="11.8" />
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-	<define name="MODS_ALLOWED" if="desktop" />
-	<define name="HSCRIPT_ALLOWED" if="desktop" />
-	<define name="LUA_ALLOWED" if="desktop" />
+      - name: Setup Haxe
+        uses: krdlab/setup-haxe@master
+        with:
+          haxe-version: ${{ env.HAXE_VERSION }}
 
-	<define name="DISCORD_ALLOWED" if="desktop" />
-	<define name="TRANSLATIONS_ALLOWED" />
-	<define name="IRIS_DEBUG"/>
+      - name: Cache Haxe libraries
+        uses: actions/cache@v4
+        with:
+          path: .haxelib
+          key: haxelib-win-${{ hashFiles('setup/**', 'hmm.json') }}
+          restore-keys: haxelib-win-
 
-	<define name="MULTITHREADED_LOADING" />
-	<define name="SHOW_LOADING_SCREEN" />
-	<define name="PSYCH_WATERMARKS"/>
+      - name: Cache C++ objects
+        uses: actions/cache@v4
+        with:
+          path: |
+            .hxcpp_cache
+            export/release/windows/obj
+          key: cpp-win-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            cpp-win-${{ github.ref_name }}-
+            cpp-win-
 
-	<section if="officialBuild">
-		<define name="TITLE_SCREEN_EASTER_EGG"/>
-		<define name="VIDEOS_ALLOWED" if="windows || linux || mac" unless="32bits"/>
-		<define name="CHECK_FOR_UPDATES" if="desktop"/>
-	</section>
+      - name: Install Haxe libraries
+        shell: cmd
+        run: setup\windows.bat
 
-	<window width="1280" height="720" fps="60" background="#000000"
-	        hardware="true" vsync="false" allow-high-dpi="true" />
+      - name: Configure SScript
+        shell: bash
+        run: echo 'oy9:showMacroty8:loopCosti25y10:includeAllfg' >> ~/settings.cocoa
 
-	<window if="html5" resizable="true" />
-	<window if="desktop" orientation="landscape" fullscreen="false" resizable="true" vsync="false"/>
-	<window if="switch" orientation="landscape" fullscreen="true" width="0" height="0" resizable="true" />
+      - name: Build
+        shell: cmd
+        run: haxelib run lime build Project.xml windows -D officialBuild
 
-	<set name="BUILD_DIR" value="export/debug" if="debug" />
-	<set name="BUILD_DIR" value="export/release" unless="debug" />
-	<set name="BUILD_DIR" value="export/32bit" if="32bits" />
+      - name: Show build output on failure
+        if: failure()
+        shell: cmd
+        run: dir /s export\release\windows\bin
 
-	<classpath name="source" />
-
-	<assets path="assets/fonts" />
-
-	<assets path="assets/shared" exclude="*.ogg" if="web"/>
-	<assets path="assets/shared" exclude="*.mp3" unless="web"/>
-
-	<assets path="assets/embed" exclude="*.ogg" if="web" embed="true"/>
-	<assets path="assets/embed" exclude="*.mp3" unless="web" embed="true"/>
-
-	<assets path="assets/videos" if="VIDEOS_ALLOWED"/>
-
-	<assets path="assets/songs" exclude="*.ogg" if="web"/>
-	<assets path="assets/songs" exclude="*.mp3" unless="web"/>
-
-	<assets path="assets/week_assets" rename="assets" />
-	<assets path="assets/base_game" rename="assets" />
-
-	<section if="TITLE_SCREEN_EASTER_EGG">
-		<assets path="assets/secrets" rename="assets/shared" />
-	</section>
-
-	<section if="TRANSLATIONS_ALLOWED">
-		<assets path="assets/translations" rename="assets" />
-	</section>
-
-	<section if="MODS_ALLOWED">
-		<assets path='example_mods' rename='mods' embed='false' />
-		<assets path='list.txt' rename='modsList.txt' />
-	</section>
-
-	<assets path='art/readme.txt' rename='do NOT readme.txt' />
-
-	<haxelib name="flixel" version="6.1.2"/>
-	<haxelib name="flixel-addons" version="4.0.1"/>
-	<haxelib name="tjson" version="1.4.0"/>
-
-	<haxelib name="linc_luajit" if="LUA_ALLOWED"/>
-	<!-- Mint usa hscript-insanity (inky03), pero su capa de scripting es distinta de la de
-	     FrameCore (HScript extiende Iris). Se mantiene Iris hasta migrar el codigo. -->
-	<haxelib name="hscript-iris" if="HSCRIPT_ALLOWED" version="1.1.3"/>
-	<haxelib name="hxvlc" if="VIDEOS_ALLOWED" version="2.2.6"/>
-	<haxelib name="hxdiscord_rpc" version="1.3.0" if="DISCORD_ALLOWED"/>
-	<haxelib name="flxanimate"/>
-
-	<!-- Visualizador de audio de A-Bot (ABotSpeaker usa #if funkin.vis). Mint los declara. -->
-	<haxelib name="grig.audio"/>
-	<haxelib name="funkin.vis"/>
-
-	<haxedef name="NO_PRECOMPILED_HEADERS" if="linux" />
-
-	<haxedef name="FLX_NO_FOCUS_LOST_SCREEN" />
-	<haxedef name="FLX_NO_DEBUG" unless="debug" />
-	<haxedef name="NAPE_RELEASE_BUILD" unless="debug" />
-
-	<haxedef name="no-deprecation-warnings" />
-	<haxedef name="message.reporting" value="pretty" />
-
-	<haxedef name="hscriptPos" if="HSCRIPT_ALLOWED" />
-
-	<haxeflag name="--macro" value="allowPackage('flash')" />
-	<haxeflag name="--macro" value="include('my.pack')" />
-
-	<icon path="art/icons/icon16.png" size='16'/>
-	<icon path="art/icons/icon32.png" size='32'/>
-	<icon path="art/icons/icon64.png" size='64'/>
-	<icon path="art/icons/iconOG.png" />
-
-</project>
+      - name: Upload Windows build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrameCore-Windows
+          path: export/release/windows/bin/**
+          if-no-files-found: error
