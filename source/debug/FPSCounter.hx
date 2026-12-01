@@ -1,3 +1,4 @@
+
 package debug;
 
 import flixel.FlxG;
@@ -7,40 +8,26 @@ import openfl.system.System;
 import openfl.system.Capabilities;
 
 /**
-	The FPS class provides an easy-to-use monitor to display
-	the current frame rate of an OpenFL project
-**/
+ * Displays the current frame rate and engine information.
+ */
 class FPSCounter extends TextField
 {
-	/**
-		The current frame rate, expressed using frames-per-second
-	**/
+	/** Current frames per second. */
 	public var currentFPS(default, null):Int;
 
-	/**
-		The current memory usage (WARNING: this is NOT your total program memory usage, rather it shows the garbage collector memory)
-	**/
+	/** Garbage collector memory usage in megabytes. */
 	public var memoryMegas(get, never):Float;
 
 	@:noCompletion private var times:Array<Float>;
 
-	/**
-		Nombre del engine que se muestra debajo del contador de FPS
-	**/
-	public static var engineName:String = "FrameCore Engine";
+	/** Engine name displayed in the FPS overlay. */
+	public static var engineName:String = "FrameCore NEXT";
 
-	/**
-		Versión del engine que se muestra en el contador de FPS.
-		OJO: se define acá a mano, NO se lee del project.xml,
-		para que siempre coincida con lo que se muestra en el Main Menu.
-	**/
-	public static var engineVersion:String = "2.0";
+	/** Engine version displayed in the FPS overlay. */
+	public static var engineVersion:String = "0.1.0";
 
-	/**
-		Texto extra que se le pega al final de la versión, ej: "Release"
-		Dejalo en "" si no querés nada ahí
-	**/
-	public static var engineTag:String = "(Beta)";
+	/** Optional version label. Leave empty for stable releases. */
+	public static var engineTag:String = "";
 
 	public function new(x:Float = 10, y:Float = 10, color:Int = 0x000000)
 	{
@@ -62,24 +49,27 @@ class FPSCounter extends TextField
 
 	var deltaTimeout:Float = 0.0;
 
-	// Event Handlers
+	// Track frame timestamps and refresh the overlay at regular intervals.
 	private override function __enterFrame(deltaTime:Float):Void
 	{
 		final now:Float = haxe.Timer.stamp() * 1000;
 		times.push(now);
+
 		while (times[0] < now - 1000) times.shift();
-		// prevents the overlay from updating every frame, why would you need to anyways @crowplexus
+
+		// Avoid updating the text field on every frame.
 		if (deltaTimeout < 50) {
 			deltaTimeout += deltaTime;
 			return;
 		}
 
-		currentFPS = times.length < FlxG.updateFramerate ? times.length : FlxG.updateFramerate;		
+		currentFPS = times.length < FlxG.updateFramerate ? times.length : FlxG.updateFramerate;
 		updateText();
 		deltaTimeout = 0.0;
 	}
 
-	public dynamic function updateText():Void { // so people can override it in hscript
+	/** Updates the overlay contents. Can be overridden through HScript. */
+	public dynamic function updateText():Void {
 		text = 'FPS: ${currentFPS}'
 		+ (backend.ClientPrefs.data.showTPS ? '\nTPS: ${backend.TPSMode.getDisplayString()}' : '')
 		+ '\nMemory: ${flixel.util.FlxStringUtil.formatBytes(memoryMegas)}'
@@ -87,27 +77,23 @@ class FPSCounter extends TextField
 		+ '\nOS: ${getOSString()}';
 
 		textColor = 0xFFFFFFFF;
+
 		if (currentFPS < FlxG.drawFramerate * 0.5)
 			textColor = 0xFFFF0000;
 	}
 
-	/**
-		Arma el texto "FrameCore Engine v1.0 (Beta)" usando la
-		versión hardcodeada en engineVersion (NO lee project.xml).
-	**/
+	/** Builds the engine identification string shown in the overlay. */
 	public static function getEngineVersionString():String
 	{
 		var result:String = '${engineName} v${engineVersion}';
+
 		if (engineTag != null && engineTag.length > 0)
 			result += ' ${engineTag}';
 
 		return result;
 	}
 
-	/**
-		Devuelve el nombre del sistema operativo (ej: "Windows 8.1", "Mac OS X 10.15", "Linux")
-		usando Capabilities.os de OpenFL, que ya trae el detalle de versión en Windows.
-	**/
+	/** Returns the operating system name and version reported by OpenFL. */
 	public static function getOSString():String
 	{
 		var os:String = Capabilities.os;
