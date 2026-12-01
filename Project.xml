@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <project>
 
-	<app title="Friday Night Funkin': FrameCore Engine" />
+	<app title="Friday Night Funkin': FrameCore Engine NEXT" />
 
-	<app file="FrameCoreEngine"
-	     packageName="com.stefandx.framecoreengine"
-	     package="com.stefandx.framecoreengine"
-	     main="Main"
-	     version="0.4.0"
-	     company="StefanDX" />
+    <app file="FrameCoreNEXT"
+         packageName="com.stefandx.framecorenext"
+         package="com.stefandx.framecorenext"
+         main="Main"
+         version="0.1.0"
+         company="StefanDX" 
 
 	<set name="APP_ID" value="0x0100f6c013bbc000" />
 
