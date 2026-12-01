@@ -1,84 +1,98 @@
 # FrameCore Engine
 
-**FrameCore Engine** is a feature-rich and optimized Friday Night Funkin' engine based on **Psych Engine 1.0.4**.
+**FrameCore Engine** is a next-generation continuation and modernized version of **Psych Engine 1.0.4**, focused on performance, extensibility, and versatility.
 
-FrameCore is designed for mod developers who want a familiar Psych Engine workflow while having additional tools, visual features, performance improvements, and quality-of-life changes.
+Designed for Friday Night Funkin' mod developers, FrameCore builds upon the familiar Psych Engine workflow while introducing additional tools, visual enhancements, optimizations, and quality-of-life improvements.
 
-The goal of FrameCore is to provide a solid and flexible foundation for creating, testing, and playing Friday Night Funkin' mods without unnecessarily changing the workflow that Psych Engine users are already familiar with.
+Our goal is to provide a flexible and reliable foundation for creating, developing, and playing Friday Night Funkin' mods, preserving the accessibility of Psych Engine while taking its capabilities further.
 
 ---
 
-## Modding
+## Features & Modding
 
-FrameCore is designed to provide a familiar workflow for Friday Night Funkin' mod development.
+FrameCore aims to provide a familiar yet enhanced modding experience.
 
-Developers can work with:
+It supports a variety of development workflows and customization options, including:
 
-* Source code
-* Lua scripts
-* HScript
-* Custom assets
-* Characters
-* Stages
-* Weeks
-* Charts
-* Dialogue
-* Custom gameplay systems
+- **Source Code** — Direct access to the engine's source code.
+- **Lua Scripting** — Extend gameplay and create custom behaviors.
+- **HScript** — Implement more advanced scripting functionality.
+- **Custom Assets** — Add and manage your own game assets.
+- **Characters & Stages** — Create custom characters and environments.
+- **Weeks & Charts** — Build complete mod campaigns and gameplay charts.
+- **Dialogue** — Customize conversations and interactions.
+- **Custom Gameplay Systems** — Extend the gameplay experience through scripts and source modifications.
 
-Advanced developers can modify the engine's source code directly and compile their own builds.
+Advanced developers can also modify the engine directly and compile their own builds.
 
 ---
 
 ## Building From Source
 
+FrameCore uses the Haxe ecosystem and the technologies powering Psych Engine.
+
 ### Requirements
 
-FrameCore uses the Haxe ecosystem and the technologies used by Psych Engine.
+Before building, make sure you have the following installed:
 
-You will need:
+- [Haxe](https://haxe.org/)
+- [HaxeFlixel](https://haxeflixel.com/)
+- [Lime](https://lime.openfl.org/)
+- Required Haxelib dependencies
+- Java JDK (for Android builds)
+- A supported development environment
 
-* Haxe
-* HaxeFlixel
-* Lime
-* Required Haxelib dependencies
-* Java JDK for Android builds
-* A supported development environment
+### Getting the Source
 
-### Clone the repository
+Clone the repository and navigate to its directory:
 
 ```bash
 git clone https://github.com/ArngMods93/FrameCore-Engine.git
 cd FrameCore-Engine
 ```
 
-Install the required dependencies and configure your Haxe/Lime environment.
+Install the required dependencies and configure your Haxe/Lime environment before compiling.
 
-### Compile
+### Compiling
 
-For example, to compile the Windows version:
+To compile FrameCore for Windows:
 
 ```bash
 lime test windows
 ```
 
-Other targets can be compiled using the corresponding Lime target.
+Other supported platforms can be built using their corresponding Lime targets and platform-specific requirements.
 
 ---
 
-## Philosophy
+## Development Philosophy
 
-FrameCore is built around three main principles:
+FrameCore is built around three core principles:
 
-### Familiar
+### Familiarity
 
-Keep the Psych Engine workflow recognizable so existing Psych Engine developers can work with FrameCore without having to relearn the entire engine.
+Preserve the recognizable Psych Engine workflow, allowing existing developers to transition to FrameCore without unnecessarily relearning familiar tools and systems.
 
-### Optimized
+### Performance
 
-Improve performance and reduce unnecessary overhead while maintaining the features and flexibility expected from a modern FNF engine.
+Focus on improving efficiency, reducing unnecessary overhead, and delivering a smoother experience across supported platforms.
 
-### Expandable
+### Extensibility
 
-Provide a solid foundation that can be extended with new features, tools, editors, and improvements over time.
+Maintain a flexible foundation that can evolve through new features, development tools, editors, and community contributions.
 
-FrameCore is not intended to completely reinvent Psych Engine. It builds upon its existing foundation while developing its own direction and feature set.
+---
+
+## Project Direction
+
+FrameCore is more than a collection of modifications to Psych Engine. It is an ongoing effort to modernize its foundation, improve its capabilities, and establish its own direction within the Friday Night Funkin' engine ecosystem.
+
+While maintaining the principles that made Psych Engine accessible to mod developers, FrameCore aims to provide a more versatile and extensible development experience.
+
+---
+
+## Acknowledgements
+
+FrameCore is built upon **Psych Engine 1.0.4**. We acknowledge the original developers and contributors whose work made this project possible.
+
+Please refer to the original project's licensing terms when using or redistributing its code.
